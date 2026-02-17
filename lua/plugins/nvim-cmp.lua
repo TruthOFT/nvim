@@ -14,7 +14,16 @@ return {
 			local cmp = require("cmp")
 
 			cmp.setup({
-
+				window = {
+					completion = {
+						border = "rounded",
+						winhighlight = "Normal:Normal,FloatBorder:FloatBorder,CursorLine:PmenuSel,Search:None",
+					},
+					documentation = {
+						border = "rounded",
+						winhighlight = "Normal:Normal,FloatBorder:FloatBorder,Search:None",
+					},
+				},
 				snippet = {
 					expand = function(args)
 						require("luasnip").lsp_expand(args.body)
@@ -24,6 +33,7 @@ return {
 				-- ✅ 默认选中第一项（像 VSCode/WebStorm）
 				preselect = cmp.PreselectMode.Item,
 				completion = {
+
 					completeopt = "menu,menuone,noinsert",
 				},
 
